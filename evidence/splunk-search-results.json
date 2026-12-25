@@ -1,0 +1,69 @@
+{
+  "count": [
+    {
+      "count": "1044"
+    }
+  ],
+  "A1_failures": [
+    {
+      "_time": "2026-11-06 02:10:00.000 GMT",
+      "userIdentity": "frank",
+      "sourceIPAddress": "185.220.101.45",
+      "failures": "40"
+    }
+  ],
+  "A1_success": [
+    {
+      "_time": "2026-11-06 02:14:20.000 GMT",
+      "userIdentity": "frank",
+      "sourceIPAddress": "185.220.101.45",
+      "country": "RO"
+    }
+  ],
+  "A2": [
+    {
+      "_time": "2026-11-06 02:18:00.000 GMT",
+      "userIdentity": "frank",
+      "eventName": "ListUsers",
+      "target": ""
+    },
+    {
+      "_time": "2026-11-06 02:19:00.000 GMT",
+      "userIdentity": "frank",
+      "eventName": "AttachUserPolicy",
+      "target": "frank<-AdministratorAccess"
+    },
+    {
+      "_time": "2026-11-06 02:20:00.000 GMT",
+      "userIdentity": "frank",
+      "eventName": "CreateAccessKey",
+      "target": "frank"
+    },
+    {
+      "_time": "2026-11-06 02:21:00.000 GMT",
+      "userIdentity": "frank",
+      "eventName": "CreateUser",
+      "target": "backdoor-admin"
+    },
+    {
+      "_time": "2026-11-06 02:22:00.000 GMT",
+      "userIdentity": "frank",
+      "eventName": "StopLogging",
+      "target": "trail-main"
+    }
+  ],
+  "A3": [
+    {
+      "userIdentity": "frank",
+      "bucket": "finance-reports",
+      "downloads": "33",
+      "total_bytes": "5316430200"
+    },
+    {
+      "userIdentity": "frank",
+      "bucket": "hr-records",
+      "downloads": "27",
+      "total_bytes": "4262139434"
+    }
+  ]
+}

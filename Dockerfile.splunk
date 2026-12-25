@@ -1,0 +1,3 @@
+FROM splunk/splunk:10.4.3
+COPY --chown=splunk:splunk splunk-app/ /opt/splunk/etc/apps/cloudsoc/
+COPY --chown=splunk:splunk evidence/received_audit_logs.json /cloudsoc-evidence/received_audit_logs.json

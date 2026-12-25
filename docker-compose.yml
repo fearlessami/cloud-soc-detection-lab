@@ -1,0 +1,22 @@
+services:
+  simulator:
+    build: .
+  splunk:
+    image: cloudsoc-splunk:10.4.3
+    build:
+      context: .
+      dockerfile: Dockerfile.splunk
+    profiles: [siem]
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:?Set SPLUNK_PASSWORD in your environment}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+
+volumes:
+  splunk-etc:
+  splunk-var:

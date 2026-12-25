@@ -1,0 +1,4 @@
+detector,TP,FP,FN,precision,recall
+Rules,106,0,0,1.0,1.0
+IsolationForest,106,8,0,0.93,1.0
+Rules+ML,106,8,0,0.93,1.0

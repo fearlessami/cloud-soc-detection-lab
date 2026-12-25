@@ -1,0 +1,6 @@
+cryptography
+matplotlib
+numpy
+pandas
+python-docx
+scikit-learn

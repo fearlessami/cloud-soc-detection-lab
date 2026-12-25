@@ -1,0 +1,12 @@
+# Ingest evidence/received_audit_logs.json into index=cloudsoc and use the All time picker
+# R1 brute force
+index=cloudsoc eventName=ConsoleLogin status=Failure | bin _time span=5m | stats count by _time userIdentity sourceIPAddress | where count>=10
+# R2 login from new country
+index=cloudsoc eventName=ConsoleLogin status=Success country!=PK | table _time userIdentity sourceIPAddress country
+# R3 privilege change / audit tampering
+index=cloudsoc eventName IN (ListUsers,AttachUserPolicy,CreateAccessKey,CreateUser,StopLogging) | table _time userIdentity eventName target sourceIPAddress | sort _time
+# R4 large S3 download
+index=cloudsoc eventName=GetObject | where tonumber(bytes)>50000000 | stats count AS downloads sum(bytes) AS total_bytes by userIdentity bucket | eval total_gb=round(total_bytes/1000000000,3)
+# Dashboard panels
+index=cloudsoc | timechart span=1h count by eventName
+index=cloudsoc | stats sum(bytes) as b by userIdentity | sort -b

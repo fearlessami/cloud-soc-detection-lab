@@ -1,0 +1,4 @@
+label,events,rules,ml,detected
+A1_suspicious_login,41,41,41,41
+A2_privilege_escalation,5,5,5,5
+A3_data_exfiltration,60,60,60,60

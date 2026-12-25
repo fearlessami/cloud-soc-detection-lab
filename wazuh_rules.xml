@@ -1,0 +1,6 @@
+<group name="cloudsoc,">
+ <rule id="100100" level="5"><decoded_as>json</decoded_as><field name="eventName">ConsoleLogin</field><field name="status">Failure</field><description>Cloud login failure</description></rule>
+ <rule id="100101" level="12" frequency="10" timeframe="300"><if_matched_sid>100100</if_matched_sid><same_field>sourceIPAddress</same_field><description>Cloud brute force (10 fails/5min)</description></rule>
+ <rule id="100102" level="10"><decoded_as>json</decoded_as><field name="eventName">ConsoleLogin</field><field name="country" negate="yes">PK</field><description>Login from unexpected country</description></rule>
+ <rule id="100103" level="13"><decoded_as>json</decoded_as><field name="eventName">AttachUserPolicy|CreateAccessKey|CreateUser|StopLogging</field><description>Privilege change / audit tampering</description></rule>
+</group>

@@ -1,0 +1,47 @@
+<dashboard version="1.1" theme="light">
+  <label>Cloud SOC</label>
+  <description>Search results from synthetic cloud audit logs</description>
+  <row>
+    <panel>
+      <title>Audit events</title>
+      <single>
+        <search><query>index=cloudsoc | stats count</query><earliest>0</earliest></search>
+      </single>
+    </panel>
+    <panel>
+      <title>Hourly audit activity</title>
+      <chart>
+        <search><query>index=cloudsoc | timechart span=1h count</query><earliest>0</earliest></search>
+        <option name="charting.chart">line</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>A1 · Repeated sign-in failures</title>
+      <table>
+        <search><query>index=cloudsoc eventName=ConsoleLogin status=Failure | bin _time span=5m | stats count AS failures by _time userIdentity sourceIPAddress | where failures&gt;=10 | sort _time</query><earliest>0</earliest></search>
+      </table>
+    </panel>
+    <panel>
+      <title>A1 · Unexpected successful sign-ins</title>
+      <table>
+        <search><query>index=cloudsoc eventName=ConsoleLogin status=Success country!=PK | table _time userIdentity sourceIPAddress country</query><earliest>0</earliest></search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>A2 · Identity changes and audit activity</title>
+      <table>
+        <search><query>index=cloudsoc eventName IN (ListUsers,AttachUserPolicy,CreateAccessKey,CreateUser,StopLogging) | table _time userIdentity eventName target | sort _time</query><earliest>0</earliest></search>
+      </table>
+    </panel>
+    <panel>
+      <title>A3 · Storage downloads above 50 MB</title>
+      <table>
+        <search><query>index=cloudsoc eventName=GetObject | where tonumber(bytes)&gt;50000000 | stats count AS downloads sum(bytes) AS total_bytes by userIdentity bucket | eval total_gb=round(total_bytes/1000000000,3)</query><earliest>0</earliest></search>
+      </table>
+    </panel>
+  </row>
+</dashboard>
